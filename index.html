@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>اعتراف مبرمج  | محمد 404 إلى سلمى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #0f1724;
+      --accent: #7dd3fc;
+      --accent2: #f472b6;
+      --muted: #9aa6b2;
+      --text: #e6eef6;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      font-family: 'Cairo', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #020617 0%, #071230 60%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    
+    h1, .bold {
+      font-weight: 800;
+    }
+    
+    strong, b {
+      font-weight: 600;
+    }
+    
+    p, input, label {
+      font-weight: 400;
+    }
+    
+    .container {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+    
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+      width: 100%;
+      max-width: 1000px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    
+    .title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .meta i {
+      margin-left: 8px;
+    }
+    
+    .terminal-container {
+      background: rgba(0,0,0,0.35);
+      border-radius: 14px;
+      padding: 20px;
+      font-family: 'Cascadia Code', 'Fira Code', Menlo, Monaco, monospace;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #dbeafe;
+      min-height: 400px;
+      max-height: 500px;
+      overflow-y: auto;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .terminal {
+      white-space: pre-wrap;
+    }
+    
+    .prompt {
+      color: var(--accent);
+    }
+    
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 18px;
+      background-color: var(--accent);
+      margin-right: 4px;
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    button {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 12px 18px;
+      border-radius: 10px;
+      color: inherit;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      background: rgba(125, 211, 252, 0.1);
+      border-color: rgba(125, 211, 252, 0.3);
+    }
+    
+    button i {
+      margin-left: 8px;
+    }
+    
+    .heart-btn {
+      background: linear-gradient(45deg, #ec4899, #f472b6);
+      border: none;
+    }
+    
+    .footer {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      width: 100%;
+    }
+    
+    .signature {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    .hearts {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: 36px;
+      opacity: 0.1;
+      z-index: -1;
+    }
+    
+    .progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+    
+    .progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    
+    @media (max-width: 768px) {
+      .card {
+        padding: 20px;
+      }
+      
+      .title {
+        font-size: 20px;
+      }
+      
+      .terminal-container {
+        font-size: 14px;
+        padding: 16px;
+      }
+      
+      button {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    
+    .code-block {
+      margin: 16px 0;
+      padding: 16px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .comment {
+      color: #6b7280;
+    }
+    
+    .string {
+      color: #fbbf24;
+    }
+    
+    .keyword {
+      color: #7dd3fc;
+    }
+    
+    .function {
+      color: #a78bfa;
+    }
+    
+    .heart-animation {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1000;
+      font-size: 24px;
+      animation: floatUp 4s ease-in-out forwards;
+    }
+    
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) scale(1.5);
+        opacity: 0;
+      }
+    }
+    
+    .love-message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(15, 23, 36, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      border: 2px solid var(--accent2);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      z-index: 2000;
+      text-align: center;
+      max-width: 80%;
+      display: none;
+    }
+    
+    .love-message h3 {
+      color: var(--accent2);
+      margin-bottom: 15px;
+      font-weight: 800;
+    }
+    
+    .love-message p {
+      margin-bottom: 20px;
+    }
+    
+    .close-btn {
+      background: var(--accent2);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1500;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="particles" id="particles"></div>
+    
+    <div class="card">
+      <div class="hearts">❤️</div>
+      
+      <div class="header">
+        <div>
+          <h1 class="title">اعتراف مبرمج ♡ | محمد 404 إلى سلمى </h1>
+          <div class="meta">
+            <i class="fas fa-code"></i>
+            <span>نص اعتراف مكتوب بلغة المبرمجين  </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal-container">
+        <div class="terminal" id="terminal"></div>
+        <span class="cursor" id="cursor"></span>
+      </div>
+      
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div class="controls">
+        <button id="copyBtn">
+          <i class="fas fa-copy"></i>
+          نسخ الرسالة
+        </button>
+        <button id="replayBtn">
+          <i class="fas fa-redo"></i>
+          إعادة الكتابة
+        </button>
+        <button id="showRaw">
+          <i class="fas fa-eye"></i>
+          عرض النص الكامل
+        </button>
+        <button class="heart-btn" id="heartBtn">
+          <i class="fas fa-heart"></i>
+          إرسال مع قلبي
+        </button>
+      </div>
+      
+      <div class="footer">
+        المحتوى بصيغة ودودة ومبرمجة — عدّل الاسم أو السطور كما تحب
+      </div>
+      
+      <div class="signature">
+        من المبرمج / محمد 404 إلى سلمى — بكل الحب والتقدير
+      </div>
+    </div>
+  </div>
+
+  <!-- رسالة الحب الخاصة -->
+  <div class="overlay" id="overlay"></div>
+  <div class="love-message" id="loveMessage">
+    <h3>رسالة حب خاصة 💌</h3>
+    <p>أنتِ أهم من أي كود، وأجمل من أي خوارزمية!<br>مع كل الحب، محمد 404</p>
+    <button class="close-btn" id="closeMessage">إغلاق</button>
+  </div>
+
+  <script>
+    // النص الكامل للاعتراف
+    const confession = `سلمى
+منذ أول لحظة رأيتك فيها، صار قلبي كأنه برنامج جديد لم يكتب له أي كود بعد، وكل نبضة فيه if شرطية تقول: "أنتِ." كل فكرة عنك loop لا تنتهي، وكل ذكرى تجمعنا معي array لا حدود له، مليء بالذكريات والضحك والحب.
+
+أحيانًا أجلس وأتخيل أن حياتي بدونك مجرد مشروع half-baked، نصفه فارغ، وبدونك لا compiler يحسّن لي طريقي. أما معك، كل شيء يشتغل بسلاسة، كل يوم يصبح full-stack من السعادة والضحك والحب. أنتِ الـfunction الأساسية في كل خط كود يكتبه قلبي، والـcommit الأهم في repository روحي.
+
+أحبك أكثر من أي متغير يمكن أن يخزنه أي برنامج، أكثر من أي loop يمكن أن يستمر إلى الأبد. حبي لك يزداد exponential كل يوم، وكأنه algorithm صُمم خصيصًا ليكبر مع كل نظرة منك، مع كل كلمة منك، مع كل ابتسامة تضيء عالمي.
+
+أريد أن نكتب حياتنا معًا، كل يوم commit جديد مليء بالحب، كل لحظة merge بين قلبينا، وكل ذكرى نسجلها معًا تصبح documented forever. أنتِ ليس مجرد جزء من حياتي، أنتِ حياتي كلها، السبب الذي يجعلني أتنفس، السبب الذي يجعل كل يوم يستحق أن أعيشه.
+
+سلومه، أحبك بلا حدود، بلا debugging بلا أي error وبكل لغة ممكنة أن يفهمها القلب أنتِ الـpull request الذي قبلته روحي منذ البداية، ولن أقبل أي merge بدونك أبدًا.
+
+مع كل نبضهة
+ محمد 404`;
+
+    const lines = confession.split('\n');
+    const terminal = document.getElementById('terminal');
+    const cursor = document.getElementById('cursor');
+    const copyBtn = document.getElementById('copyBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const showRaw = document.getElementById('showRaw');
+    const heartBtn = document.getElementById('heartBtn');
+    const progress = document.getElementById('progress');
+    const overlay = document.getElementById('overlay');
+    const loveMessage = document.getElementById('loveMessage');
+    const closeMessage = document.getElementById('closeMessage');
+    let currentLine = 0;
+    let currentChar = 0;
+    let typingInterval;
+    let isTyping = false;
+
+    // تهيئة تأثير الجسيمات
+    function initParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 50;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'absolute';
+        particle.style.width = Math.random() * 3 + 1 + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.background = 'rgba(125, 211, 252, 0.5)';
+        particle.style.borderRadius = '50%';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.opacity = Math.random() * 0.5 + 0.2;
+        
+        particlesContainer.appendChild(particle);
+        
+        // إضافة حركة عشوائية للجسيمات
+        animateParticle(particle);
+      }
+    }
+    
+    function animateParticle(particle) {
+      const duration = Math.random() * 20 + 10;
+      const xMove = Math.random() * 100 - 50;
+      const yMove = Math.random() * 100 - 50;
+      
+      particle.style.transition = `all ${duration}s linear`;
+      particle.style.transform = `translate(${xMove}vw, ${yMove}vh)`;
+      
+      setTimeout(() => {
+        particle.style.transition = 'none';
+        particle.style.transform = 'translate(0, 0)';
+        setTimeout(() => animateParticle(particle), 100);
+      }, duration * 1000);
+    }
+
+    // تأثير الكتابة
+    function typeLines() {
+      isTyping = true;
+      cursor.style.display = 'inline-block';
+      currentLine = 0;
+      currentChar = 0;
+      terminal.innerHTML = '';
+      
+      if (typingInterval) clearInterval(typingInterval);
+      
+      typingInterval = setInterval(() => {
+        if (currentLine >= lines.length) {
+          clearInterval(typingInterval);
+          isTyping = false;
+          cursor.style.display = 'none';
+          return;
+        }
+        
+        if (currentChar === 0) {
+          const lineElement = document.createElement('div');
+          terminal.appendChild(lineElement);
+        }
+        
+        const currentLineElement = terminal.lastChild;
+        const line = lines[currentLine];
+        
+        // إضافة تأثيرات تنسيق للنص
+        let char = line[currentChar];
+        let formattedChar = char;
+        
+        // تلوين النص بناءً على المحتوى
+        if (line.includes('if') || line.includes('loop') || line.includes('array') || 
+            line.includes('function') || line.includes('commit') || line.includes('repository') ||
+            line.includes('exponential') || line.includes('algorithm') || line.includes('debugging') ||
+            line.includes('error') || line.includes('pull request') || line.includes('merge')) {
+          formattedChar = `<span class="keyword">${char}</span>`;
+        }
+        
+        currentLineElement.innerHTML += formattedChar;
+        currentChar++;
+        
+        // تحديث شريط التقدم
+        progress.style.width = `${((currentLine + currentChar / line.length) / lines.length) * 100}%`;
+        
+        // التمرير لأسفل مع الكتابة
+        terminal.scrollTop = terminal.scrollHeight;
+        
+        if (currentChar >= line.length) {
+          currentLine++;
+          currentChar = 0;
+        }
+      }, 40);
+    }
+
+    // نسخ النص
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(confession);
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> تم النسخ';
+        setTimeout(() => {
+          copyBtn.innerHTML = '<i class="fas fa-copy"></i> نسخ الرسالة';
+        }, 2000);
+      } catch (e) {
+        copyBtn.innerHTML = '<i class="fas fa-times"></i> لا يمكن النسخ';
+        setTimeout(() => {
+          copyBtn.innerHTML = '<i class="fas fa-copy"></i> نسخ الرسالة';
+        }, 2000);
+      }
+    });
+
+    // إعادة الكتابة
+    replayBtn.addEventListener('click', () => {
+      if (isTyping) {
+        clearInterval(typingInterval);
+        isTyping = false;
+      }
+      typeLines();
+    });
+
+    // عرض النص الكامل
+    showRaw.addEventListener('click', () => {
+      if (isTyping) {
+        clearInterval(typingInterval);
+        isTyping = false;
+      }
+      
+      // تلوين النص الكامل
+      let formattedText = confession
+        .replace(/(if|loop|array|function|commit|repository|exponential|algorithm|debugging|error|pull request|merge)\b/gi, '<span class="keyword">$1</span>')
+        .replace(/\n/g, '<br>');
+      
+      terminal.innerHTML = formattedText;
+      cursor.style.display = 'none';
+      progress.style.width = '100%';
+      terminal.scrollTop = terminal.scrollHeight;
+    });
+
+    // زر القلب الخاص
+    heartBtn.addEventListener('click', () => {
+      // إضافة تأثير قلوب متساقطة
+      for (let i = 0; i < 15; i++) {
+        createFallingHeart();
+      }
+      
+      // عرض رسالة خاصة
+      overlay.style.display = 'block';
+      loveMessage.style.display = 'block';
+    });
+    
+    // إغلاق الرسالة
+    closeMessage.addEventListener('click', () => {
+      overlay.style.display = 'none';
+      loveMessage.style.display = 'none';
+    });
+    
+    function createFallingHeart() {
+      const heart = document.createElement('div');
+      heart.innerHTML = '❤️';
+      heart.style.position = 'fixed';
+      heart.style.top = '-50px';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+      heart.style.opacity = Math.random() * 0.5 + 0.5;
+      heart.style.zIndex = 1000;
+      heart.style.pointerEvents = 'none';
+      document.body.appendChild(heart);
+      
+      const animation = heart.animate([
+        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+        { transform: `translateY(${window.innerHeight + 50}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+      ], {
+        duration: Math.random() * 3000 + 2000,
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+      });
+      
+      animation.onfinish = () => {
+        document.body.removeChild(heart);
+      };
+    }
+
+    // بدء التأثيرات عند تحميل الصفحة
+    window.addEventListener('load', () => {
+      initParticles();
+      typeLines();
+    });
+  </script>
+</body>
+</html>
